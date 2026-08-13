@@ -15,7 +15,7 @@
 <div class="eyebrow"><span class="mini">୨୧ cartinha do dia</span><span id="date"></span></div>
 <section class="card">
 <div class="quote-mark">“</div>
-<div class="filterbar"><span class="filterlabel">✦ área do dia</span><select id="area" class="filterselect"><option value="todas">todas</option><option value="presenca">presença & calma</option><option value="cuidado">cuidado & leveza</option><option value="amor">amor & relacionamento</option><option value="familia">família & casa</option><option value="sonhos">sonhos & curiosidade</option><option value="estudos">estudos & crescimento</option><option value="movimento">movimento & força</option><option value="dinheiro">dinheiro</option><option value="criatividade">criatividade & cultura</option><option value="natureza">natureza & viagens</option></select></div>
+<div class="filterbar"><span class="filterlabel">✦ área do dia</span><select id="area" class="filterselect"><option value="todas">todas</option><option value="presenca">presença & calma</option><option value="cuidado">cuidado & leveza</option><option value="amor">amor & relacionamento</option><option value="familia">família & casa</option><option value="sonhos">sonhos & curiosidade</option><option value="estudos">estudos & crescimento</option><option value="movimento">movimento & força</option><option value="dinheiro">dinheiro</option><option value="criatividade">criatividade & cultura</option><option value="natureza">natureza & viagens</option><option value="brasil">MPB & Brasil ♫</option></select></div>
 <div class="tag"><span>✦</span><span id="tag">carregando</span></div>
 <p class="quote" id="quote"><span class="loading">preparando sua cartinha…</span></p>
 <div class="footer"><div class="note">uma frase para levar com você hoje ♡</div><div class="actions"><button id="save">♡ guardar</button><button id="draw">🎀 tirar outra cartinha</button></div></div>
@@ -23,7 +23,29 @@
 </main>
 <script>
 const SOURCE='https://raw.githubusercontent.com/Vitriacorrea/cartinha-do-dia/4caa7d990f861767695f271b28062090f1b563c0/index.html';
-const groups={presenca:['presença','paz','silêncio','dia','simplicidade','memórias','vida'],cuidado:['cuidado','leveza','descanso','escuta','sensibilidade','acolhimento','autovalor','rotina','ritmo','feminino','beleza','poesia'],amor:['amor','relacionamento','parceria'],familia:['família','casa','interior','abundância'],sonhos:['sonho','curiosidade','descoberta','aventura','escolhas','sucesso'],estudos:['estudos','disciplina','progresso','constância','coragem'],movimento:['movimento','força'],dinheiro:['dinheiro'],criatividade:['criatividade','arte','cultura','livros'],natureza:['natureza','viagem']};
+const brazilianQuotes=[
+{"tag":"música brasileira","text":"Que nunca me falte música para atravessar os dias comuns."},
+{"tag":"música brasileira","text":"Tem dias que pedem janela aberta, café e uma canção antiga."},
+{"tag":"música brasileira","text":"Quero uma vida que tenha ritmo, pausa e refrão."},
+{"tag":"música brasileira","text":"Há coisas que só uma canção brasileira sabe explicar."},
+{"tag":"música brasileira","text":"Que eu continue reconhecendo minha história em alguma melodia."},
+{"tag":"música brasileira","text":"Meu coração também sabe voltar para casa pelo som."},
+{"tag":"música brasileira","text":"Algumas músicas chegam antes da gente entender o que sente."},
+{"tag":"música brasileira","text":"Quero dias com cheiro de chuva e trilha sonora boa."},
+{"tag":"música brasileira","text":"Que a vida tenha mais roda, conversa, violão e gente perto."},
+{"tag":"música brasileira","text":"Há memórias que começam quando a primeira nota toca."},
+{"tag":"música brasileira","text":"Quero continuar encontrando beleza nas músicas que atravessam gerações."},
+{"tag":"música brasileira","text":"Que nunca me falte uma canção para lembrar de onde vim."},
+{"tag":"música brasileira","text":"Tem música que parece ter sido escrita para um dia específico."},
+{"tag":"música brasileira","text":"Meu Brasil favorito cabe em voz, violão, rádio e janela aberta."},
+{"tag":"música brasileira","text":"Que eu ainda me emocione com uma letra que ouvi cem vezes."},
+{"tag":"música brasileira","text":"Algumas canções são lugares onde a gente volta sem viajar."},
+{"tag":"música brasileira","text":"Quero uma trilha sonora que combine com a vida que estou construindo."},
+{"tag":"música brasileira","text":"Que eu nunca deixe a música virar apenas barulho de fundo."},
+{"tag":"música brasileira","text":"Tem dias que a resposta não vem em palavras, vem em refrão."},
+{"tag":"música brasileira","text":"Quero envelhecer ainda sabendo qual música colocar para cada sentimento."}
+];
+const groups={presenca:['presença','paz','silêncio','dia','simplicidade','memórias','vida'],cuidado:['cuidado','leveza','descanso','escuta','sensibilidade','acolhimento','autovalor','rotina','ritmo','feminino','beleza','poesia'],amor:['amor','relacionamento','parceria'],familia:['família','casa','interior','abundância'],sonhos:['sonho','curiosidade','descoberta','aventura','escolhas','sucesso'],estudos:['estudos','disciplina','progresso','constância','coragem'],movimento:['movimento','força'],dinheiro:['dinheiro'],criatividade:['criatividade','arte','cultura','livros'],natureza:['natureza','viagem'],brasil:['música brasileira']};
 const quoteEl=document.getElementById('quote'),tagEl=document.getElementById('tag'),dateEl=document.getElementById('date'),savedMsg=document.getElementById('savedMsg'),areaEl=document.getElementById('area');let quotes=[],currentIndex=-1;
 dateEl.textContent=new Intl.DateTimeFormat('pt-BR',{weekday:'long',day:'2-digit',month:'long'}).format(new Date());
 function pool(){const a=areaEl.value;if(a==='todas')return quotes.map((_,i)=>i);const tags=groups[a]||[];return quotes.map((q,i)=>tags.includes(q.tag)?i:-1).filter(i=>i>=0)}
@@ -31,7 +53,7 @@ function dailyIndex(){const p=pool();const d=new Date();const key=`${d.getFullYe
 function show(i){currentIndex=i;quoteEl.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'translateY(0)'}],{duration:260,easing:'ease-out'});quoteEl.textContent=quotes[i].text;tagEl.textContent=quotes[i].tag;savedMsg.textContent=''}
 function randomOther(){const p=pool();if(!p.length)return;let i;if(p.length===1)i=p[0];else do{i=p[Math.floor(Math.random()*p.length)]}while(i===currentIndex);show(i)}
 document.getElementById('draw').onclick=()=>quotes.length&&randomOther();areaEl.onchange=()=>{localStorage.setItem('cartinha-area',areaEl.value);if(quotes.length)show(dailyIndex())};document.getElementById('save').onclick=()=>{if(currentIndex<0)return;const item=quotes[currentIndex];const saved=JSON.parse(localStorage.getItem('cartinhas-salvas')||'[]');if(!saved.some(x=>x.text===item.text))saved.unshift(item);localStorage.setItem('cartinhas-salvas',JSON.stringify(saved.slice(0,50)));savedMsg.textContent='♡ guardadinha';setTimeout(()=>savedMsg.textContent='',1800)};
-(async()=>{try{const html=await fetch(SOURCE).then(r=>r.text());const m=html.match(/const quotes = (\[.*?\]);\nconst quoteEl/s);if(!m)throw new Error('quotes');quotes=JSON.parse(m[1]);const savedArea=localStorage.getItem('cartinha-area');if(savedArea&&[...areaEl.options].some(o=>o.value===savedArea))areaEl.value=savedArea;show(dailyIndex())}catch(e){tagEl.textContent='ops';quoteEl.textContent='Não consegui carregar as cartinhas agora. Tenta recarregar ♡'}})();
+(async()=>{try{const html=await fetch(SOURCE).then(r=>r.text());const m=html.match(/const quotes = (\[.*?\]);\nconst quoteEl/s);if(!m)throw new Error('quotes');quotes=JSON.parse(m[1]);quotes.push(...brazilianQuotes);const savedArea=localStorage.getItem('cartinha-area');if(savedArea&&[...areaEl.options].some(o=>o.value===savedArea))areaEl.value=savedArea;show(dailyIndex())}catch(e){tagEl.textContent='ops';quoteEl.textContent='Não consegui carregar as cartinhas agora. Tenta recarregar ♡'}})();
 </script>
 </body>
 </html>
