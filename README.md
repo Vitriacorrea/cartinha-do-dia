@@ -1,6 +1,10 @@
-# Cartinha do Dia ♡
+# Cartinha do Dia
 
 Uma experiência web de pequenas mensagens diárias, criada para acompanhar momentos de reflexão e personalizar espaços digitais, inclusive páginas do Notion.
+
+[Abrir demonstração](https://vitriacorrea.github.io/cartinha-do-dia/)
+
+**Estágio:** aplicação estática publicada no GitHub Pages.
 
 ## Funcionalidades
 
@@ -23,14 +27,12 @@ HTML, CSS e JavaScript puro, Web Storage (localStorage), Fetch API e Intl.DateTi
 
 ## Como usar
 
-Abra a página publicada e selecione a categoria desejada. Use a opção de guardar para registrar uma mensagem no navegador ou tire outra cartinha para variar a seleção.
+Para executar localmente, rode `python -m http.server 8000` na raiz do projeto e abra `http://localhost:8000/`. O carregamento das mensagens exige conexão com a internet.
+
+Na página, abra a interface e selecione a categoria desejada. Use a opção de guardar para registrar uma mensagem no navegador ou tire outra cartinha para variar a seleção.
 
 Para incorporar no Notion, use o endereço da página publicada em um bloco Embed. A persistência depende das políticas de armazenamento do navegador e do contexto de incorporação. Não há sincronização de favoritos entre dispositivos implementada.
 
 ## Privacidade e limitações
 
 Os favoritos e preferências são armazenados localmente. O código consulta uma fonte remota para carregar mensagens. Não é necessário cadastro na interface. O projeto não possui backend próprio nem autenticação.
-
-## Objetivo de portfólio
-
-Demonstrar a aplicação de desenvolvimento front-end, experiência do usuário, manipulação do DOM, consumo de conteúdo remoto e persistência local em uma ferramenta criativa de uso cotidiano.
